@@ -13,14 +13,7 @@ class TrainingController extends Controller
      */
     public function index()
     {
-        $trainings = Training::with('mainImage')
-            ->get();
         
-        foreach ($trainings as $training) {
-            $training->img = $training->mainImage ? $training->mainImage->path : '';
-        }
-
-        return Inertia::render('Train', compact('trainings'));
     }
 
     /**
@@ -44,7 +37,11 @@ class TrainingController extends Controller
      */
     public function show(Training $training)
     {
-        //
+        $training->load('mainImage', 'trainingCategory.mainImage');
+
+        $training->step_by_steps = nl2br($training->step_by_steps);
+
+        return Inertia::render('TrainingDetail', compact('training'));
     }
 
     /**

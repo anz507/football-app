@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\TrainingCategoryController;
+use App\Http\Controllers\TrainingController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -13,9 +14,9 @@ Route::resource('training_categories', TrainingCategoryController::class)
     ->name('show', 'training_categories_show')
     ->middleware(['auth', 'verified']);
 
-Route::get('train-detail', function () {
-    return Inertia::render('TrainDetail');
-})->middleware(['auth', 'verified'])->name('train-detail');
+Route::resource('trainings', TrainingController::class)
+    ->name('show', 'training_show')
+    ->middleware(['auth', 'verified']);
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';

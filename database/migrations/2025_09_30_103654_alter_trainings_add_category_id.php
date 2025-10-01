@@ -11,9 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->double('tinggi_badan');
-            $table->double('berat_badan');
+        Schema::table('trainings', function (Blueprint $table) {
+            $table->bigInteger('training_category_id');
         });
     }
 
@@ -22,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::table('trainings', function (Blueprint $table) {
+            $table->dropColumn('training_category_id');
+        });
     }
 };

@@ -10,7 +10,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         title: 'Train',
         href: train().url,
     },
-];
+]; 
 </script>
 
 <template>
@@ -18,7 +18,9 @@ const breadcrumbs: BreadcrumbItem[] = [
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-            
+            <div>
+
+            </div>
         </div>
     </AppLayout>
 </template>

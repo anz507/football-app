@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { getInitials } from '@/composables/useInitials';
 import { toUrl, urlIsActive } from '@/lib/utils';
-import { train } from '@/routes';
+import { training_categories_index } from '@/routes';
 import type { BreadcrumbItem, NavItem } from '@/types';
 import { InertiaLinkProps, Link, usePage } from '@inertiajs/vue3';
 import { BookOpen, Folder, LayoutGrid, Menu, Search, TrafficCone, BookOpenCheck, Clock9, Salad, Rss } from 'lucide-vue-next';
@@ -38,27 +38,27 @@ const activeItemStyles = computed(
 const mainNavItems: NavItem[] = [
     {
         title: 'Train',
-        href: train(),
+        href: training_categories_index(),
         icon: TrafficCone,
     },
     {
         title: 'Learn',
-        href: train(),
+        href: '#',
         icon: BookOpenCheck,
     },
     {
         title: 'Progress',
-        href: train(),
+        href: '#',
         icon: Clock9,
     },
     {
         title: 'Nutritions',
-        href: train(),
+        href: '#',
         icon: Salad,
     },
     {
         title: 'Feeds',
-        href: train(),
+        href: '#',
         icon: Rss,
     },
 ];
@@ -125,7 +125,7 @@ const rightNavItems: NavItem[] = [
                     </Sheet>
                 </div>
 
-                <Link :href="train()" class="flex items-center gap-x-2">
+                <Link :href="training_categories_index()" class="flex items-center gap-x-2">
                     <AppLogo />
                 </Link>
 
